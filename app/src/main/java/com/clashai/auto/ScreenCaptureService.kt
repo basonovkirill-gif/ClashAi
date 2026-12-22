@@ -117,8 +117,9 @@ class ScreenCaptureService : Service() {
         display = null
         reader?.close()
         reader = null
-        projection?.stop()
+        val activeProjection = projection
         projection = null
+        activeProjection?.stop()
         thread?.quitSafely()
         thread = null
         stopForeground(STOP_FOREGROUND_REMOVE)
