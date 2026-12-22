@@ -1,6 +1,10 @@
 package com.clashai.auto
 
 import android.os.Bundle
+import android.content.Intent
+import android.media.projection.MediaProjectionManager
+import androidx.activity.result.contract.ActivityResultContracts
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
@@ -32,7 +36,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun ClashAiApp() {
+private fun ClashAiApp(onCapture: () -> Unit) {
     var page by remember { mutableIntStateOf(0) }
     MaterialTheme(colorScheme = darkColorScheme(
         background = Bg, surface = Surface, primary = Accent,
@@ -57,7 +61,7 @@ private fun ClashAiApp() {
         ) { padding ->
             when (page) {
                 0 -> HomePage(Modifier.padding(padding), onAnalyze = { page = 1 }, onPlan = { page = 2 })
-                1 -> AnalysisPage(Modifier.padding(padding))
+                1 -> AnalysisPage(Modifier.padding(padding), onCapture)
                 2 -> PlanPage(Modifier.padding(padding))
                 else -> ProfilePage(Modifier.padding(padding))
             }
@@ -120,7 +124,7 @@ private fun FeatureLine(title: String, detail: String) {
 }
 
 @Composable
-private fun AnalysisPage(modifier: Modifier) {
+private fun AnalysisPage(modifier: Modifier, onCapture: () -> Unit) {
     var townHall by remember { mutableStateOf("10") }
     var gold by remember { mutableStateOf("") }
     var elixir by remember { mutableStateOf("") }
@@ -142,7 +146,7 @@ private fun AnalysisPage(modifier: Modifier) {
         }
         Panel {
             Text("Экранный анализ", fontWeight = FontWeight.Bold)
-            Text("Распознавание скриншотов и захват экрана ещё не подключены. Для следующего этапа потребуется отдельное системное разрешение Android.", color = Color.LightGray)
+            Text("Можно сделать один снимок экрана после системного разрешения Android. Снимок сохранится внутри ClashAI; скрытая запись не ведётся.", color = Color.LightGray)\n            Button(onClick = onCapture, modifier = Modifier.fillMaxWidth()) { Text("Разрешить и сделать снимок экрана") }\n            Text("Файл: latest_screen_capture.png (внутреннее хранилище приложения).", color = Color.LightGray, style = MaterialTheme.typography.bodySmall)
         }
     }
 }
