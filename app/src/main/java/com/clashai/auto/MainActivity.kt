@@ -164,7 +164,9 @@ private fun AnalysisPage(modifier: Modifier, onCapture: () -> Unit) {
         }
         Panel {
             Text("Экранный анализ", fontWeight = FontWeight.Bold)
-            Text("Можно сделать один снимок экрана после системного разрешения Android. Снимок сохранится внутри ClashAI; скрытая запись не ведётся.", color = Color.LightGray)\n            Button(onClick = onCapture, modifier = Modifier.fillMaxWidth()) { Text("Разрешить и сделать снимок экрана") }\n            Text("Файл: latest_screen_capture.png (внутреннее хранилище приложения).", color = Color.LightGray, style = MaterialTheme.typography.bodySmall)
+            Text("Можно сделать один снимок экрана после системного разрешения Android. Снимок сохранится внутри ClashAI; скрытая запись не ведётся.", color = Color.LightGray)
+            Button(onClick = onCapture, modifier = Modifier.fillMaxWidth()) { Text("Разрешить и сделать снимок экрана") }
+            Text("Файл: latest_screen_capture.png (внутреннее хранилище приложения).", color = Color.LightGray, style = MaterialTheme.typography.bodySmall)
         }
     }
 }
