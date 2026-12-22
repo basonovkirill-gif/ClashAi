@@ -29,9 +29,27 @@ private val Surface = Color(0xFF171F2B)
 private val Accent = Color(0xFF77E0C3)
 
 class MainActivity : ComponentActivity() {
+    private val captureLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == RESULT_OK && result.data != null) {
+            val service = Intent(this, ScreenCaptureService::class.java).apply {
+                putExtra(ScreenCaptureService.EXTRA_RESULT_CODE, result.resultCode)
+                putExtra(ScreenCaptureService.EXTRA_RESULT_DATA, result.data)
+            }
+            if (android.os.Build.VERSION.SDK_INT >= 26) startForegroundService(service) else startService(service)
+            Toast.makeText(this, "Разрешение получено. ClashAI делает один снимок экрана.", Toast.LENGTH_LONG).show()
+        } else {
+            Toast.makeText(this, "Захват экрана отменён.", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun requestScreenCapture() {
+        val manager = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
+        captureLauncher.launch(manager.createScreenCaptureIntent())
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { ClashAiApp() }
+        setContent { ClashAiApp(onCapture = { requestScreenCapture() }) }
     }
 }
 
